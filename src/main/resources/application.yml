@@ -1,0 +1,35 @@
+server:
+  port: ${SERVER_PORT}
+
+spring:
+  application:
+    name: smart-locker
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PORT}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:${SERVER_REALM_PORT}/realms/${REALM_NAME}
+keycloak:
+  domain: http://localhost:${SERVER_REALM_PORT}
+  realm: ${REALM_NAME}
+  client-id: ${CLIENT_ID}
+  client-secret: ${CLIENT_SECRET}
+  admin:
+    username: ${KEY_NAME}
+    password: ${KEY_PASSWORD}
+    client-id: admin-cli
+
+

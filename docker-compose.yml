@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.0
+    container_name: keycloak-25.0.0
+    environment:
+      - KEYCLOAK_ADMIN=${KEY_NAME}
+      - KEYCLOAK_ADMIN_PASSWORD=${KEY_PASSWORD}
+    ports:
+      - "${SEVER_REALM_PORT}:${SERVER_PORT}"
+    command: start-dev
+  db:
+    image: postgres:16-alpine
+    container_name: smart-locker-db
+    environment:
+      - POSTGRES_USER=${DB_USERNAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - ${DB_PORT}:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
